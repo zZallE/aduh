@@ -32,7 +32,7 @@ export default function Onboarding() {
   return (
     <main className="soft-mesh mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-8 pt-5">
       <div className="flex h-7 items-center justify-between">
-        <span className="font-serif text-sm font-semibold text-navy">Desa Jelajah</span>
+        <span className="font-serif text-sm font-semibold text-navy">Samasta AI</span>
         {index !== slides.length - 1 && (
           <Link href="/" className="border-b border-navy/40 pb-1 text-[11px] font-bold uppercase tracking-widest text-ink/60">Lewati</Link>
         )}

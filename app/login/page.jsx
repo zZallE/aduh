@@ -40,7 +40,7 @@ export default function Login() {
     <main className="soft-mesh mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-8 pt-16">
       <div className="flex items-center justify-between">
         <Compass size={32} strokeWidth={1.5} className="text-navy" />
-        <span className="font-serif text-sm italic text-ink/45">Desa Jelajah</span>
+        <span className="font-serif text-sm italic text-ink/45">Samasta AI</span>
       </div>
       <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Akses perjalanan</p>
       <h1 className="mt-3 font-serif text-[44px] leading-[0.95] tracking-[-0.045em] text-navy">Masuk ke<br />cerita desa.</h1>

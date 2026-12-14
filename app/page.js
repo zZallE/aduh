@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Compass,
   House,
+  LoaderCircle,
   Search,
   Sparkles,
   Store,
@@ -25,10 +27,15 @@ const FILTERS = {
 };
 
 export default function Dashboard() {
+  const router = useRouter();
   const [filter, setFilter] = useState("Semua");
   const [selectedVillage, setSelectedVillage] = useState(null);
   const [query, setQuery] = useState("");
   const [heroIndex, setHeroIndex] = useState(0);
+  const [people, setPeople] = useState("25");
+  const [days, setDays] = useState("2");
+  const [budget, setBudget] = useState("20000000");
+  const [isSearching, setIsSearching] = useState(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -74,8 +81,97 @@ export default function Dashboard() {
     document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const findPackages = (event) => {
+    event.preventDefault();
+    const params = new URLSearchParams({ people, days, budget });
+    const destination = `/hasil-paket?${params.toString()}`;
+    setIsSearching(true);
+    window.setTimeout(() => router.push(destination), 1000);
+  };
+
   return (
     <main className="soft-mesh mx-auto min-h-dvh w-full max-w-[1440px] pb-32 lg:pb-20">
+      <section className="mx-auto max-w-7xl px-5 pt-6 lg:px-8 lg:pt-10">
+        <div className="mb-4 max-w-2xl">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#55799A]">
+            Orkestrasi perjalanan desa
+          </p>
+          <h1 className="mt-2 font-serif text-3xl leading-tight text-navy sm:text-4xl">
+            Rencanakan perjalanan rombongan
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-ink/60">
+            Atur kebutuhan perjalanan, lalu Samasta AI mencarikan paket desa wisata yang sesuai.
+          </p>
+        </div>
+
+        <form
+          onSubmit={findPackages}
+          className="glass-card grid gap-3 rounded-lg p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_1.2fr_auto] lg:items-end lg:gap-4"
+        >
+          <label className="block text-xs font-semibold text-navy">
+            Jumlah orang
+            <span className="mt-1.5 flex h-12 items-center rounded-sm border border-navy/10 bg-white/75 px-3">
+              <input
+                type="number"
+                min="1"
+                max="500"
+                required
+                value={people}
+                onChange={(event) => setPeople(event.target.value)}
+                className="w-full bg-transparent text-sm tabular-nums outline-none"
+                aria-label="Jumlah orang"
+              />
+              <span className="text-xs font-medium text-ink/45">orang</span>
+            </span>
+          </label>
+          <label className="block text-xs font-semibold text-navy">
+            Durasi
+            <span className="mt-1.5 flex h-12 items-center rounded-sm border border-navy/10 bg-white/75 px-3">
+              <input
+                type="number"
+                min="1"
+                max="30"
+                required
+                value={days}
+                onChange={(event) => setDays(event.target.value)}
+                className="w-full bg-transparent text-sm tabular-nums outline-none"
+                aria-label="Durasi hari"
+              />
+              <span className="text-xs font-medium text-ink/45">hari</span>
+            </span>
+          </label>
+          <label className="block text-xs font-semibold text-navy sm:col-span-2 lg:col-span-1">
+            Maksimal budget rombongan
+            <span className="mt-1.5 flex h-12 items-center gap-2 rounded-sm border border-navy/10 bg-white/75 px-3">
+              <span className="text-xs font-medium text-ink/45">Rp</span>
+              <input
+                type="number"
+                min="100000"
+                step="100000"
+                required
+                value={budget}
+                onChange={(event) => setBudget(event.target.value)}
+                className="w-full bg-transparent text-sm tabular-nums outline-none"
+                aria-label="Maksimal budget dalam rupiah"
+              />
+            </span>
+          </label>
+          <button
+            type="submit"
+            disabled={isSearching}
+            aria-busy={isSearching}
+            className="ios-control min-h-12 rounded-sm bg-navy px-5 text-sm font-bold text-white transition-all duration-200 hover:bg-navy/90 active:scale-95 disabled:cursor-wait disabled:opacity-85 sm:col-span-2 lg:col-span-1"
+          >
+          {isSearching ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
+              <span className="animate-pulse">Mencari paket...</span>
+            </span>
+          ) : "Cari paket"}
+          </button>
+        </form>
+      </section>
+
       <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-x-8 lg:gap-y-8 lg:px-8">
         <div className="lg:col-span-8">
           <ScrollReveal className="px-5 pt-4 lg:px-0 lg:pt-8">
@@ -167,14 +263,14 @@ export default function Dashboard() {
               type="button"
               aria-pressed={selectedVillage === village.id}
               onClick={() => selectVillage(village.id)}
-              className={`relative h-28 w-full shrink-0 overflow-hidden rounded-md text-left transition-all lg:h-full ${
-                selectedVillage === village.id ? "ring-2 ring-gold ring-offset-2 ring-offset-oat" : "hover:-translate-y-0.5"
+              className={`group relative h-28 w-full shrink-0 overflow-hidden rounded-md border border-transparent text-left transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-amber-300/60 hover:shadow-lg lg:h-full ${
+                selectedVillage === village.id ? "ring-2 ring-gold ring-offset-2 ring-offset-oat" : ""
               }`}
             >
-              <img src={village.img} alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={village.img} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <span className="absolute inset-0 bg-gradient-to-t from-navy/80 via-navy/10 to-transparent" />
               {selectedVillage === village.id && (
-                <span className="absolute right-2 top-2 rounded-full bg-oat px-2 py-1 text-[8px] font-bold text-navy">
+                <span className="absolute right-2 top-2 rounded-full border border-amber-200 bg-amber-50 px-2 py-1 text-[8px] font-bold text-amber-700">
                   Terpilih
                 </span>
               )}
@@ -207,12 +303,12 @@ export default function Dashboard() {
               aria-pressed={filter === value}
               className={`relative flex h-full w-full min-h-[82px] flex-col items-center justify-center gap-2 rounded-md border transition-all duration-300 lg:min-h-0 ${
                 filter === value
-                  ? "border-navy/10 text-oat"
+                  ? "border-amber-200 bg-amber-50 text-amber-700 shadow-sm"
                   : "glass-card border-white/80 text-navy hover:-translate-y-0.5 hover:shadow-soft"
               }`}
             >
               {filter === value && (
-                <motion.span layoutId="home-category-filter" className="absolute inset-0 rounded-md bg-navy" transition={{ type: "spring", stiffness: 360, damping: 30 }} />
+                <motion.span layoutId="home-category-filter" className="absolute inset-0 rounded-md border border-amber-200 bg-amber-50" transition={{ type: "spring", stiffness: 360, damping: 30 }} />
               )}
               <Icon className="relative z-10" size={19} strokeWidth={1.7} />
               <span className="relative z-10 text-[9px] font-bold lg:text-xs">{label}</span>
@@ -249,14 +345,14 @@ export default function Dashboard() {
               <Link
                 key={place.id}
                 href={`/place/${place.id}`}
-                className="glass-card group block h-full overflow-hidden rounded-md"
+                className="glass-card group block h-full overflow-hidden rounded-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-amber-300/60 hover:shadow-lg"
               >
                 <div className="relative h-[128px] overflow-hidden lg:h-48">
                   <motion.img
                     layoutId={`place-image-${place.id}`}
                     src={place.img}
                     alt={place.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     transition={{ layout: { type: "spring", stiffness: 300, damping: 30 } }}
                   />
                   <span className="absolute right-2 top-2 rounded-full bg-ivory/90 px-2 py-1 text-[8px] font-bold text-navy shadow-sm">

@@ -2,6 +2,7 @@ import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import OfflineBanner from "@/components/OfflineBanner";
 import BottomNav from "@/components/BottomNav";
+import Navbar from "@/components/Navbar";
 import RegisterSW from "@/components/RegisterSW";
 import MotionProvider from "@/components/MotionProvider";
 
@@ -15,8 +16,8 @@ const serif = Fraunces({
 });
 
 export const metadata = {
-  title: "Desa Jelajah",
-  description: "Rural & sustainable travel",
+  title: "Samasta AI",
+  description: "Orkestrasi desa wisata untuk perjalanan yang lebih bermakna.",
 };
 
 export const viewport = {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }) {
       <body className="soft-mesh font-sans text-ink antialiased">
         <MotionProvider>
           <RegisterSW />
+          <Navbar />
           <BottomNav />
           <OfflineBanner />
           {children}

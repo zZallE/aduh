@@ -19,22 +19,31 @@ module.exports = {
     },
     extend: {
       colors: {
-        oat: "#F4F1E8",
-        ivory: "#FFFDF8",
-        navy: "#183B52",
-        powder: "#D8E4E8",
-        ink: "#25292C",
-        gold: "#C6A15B",
-        mist: "#EEF2F4",
-        sky: "#C8D9EA",
+        oat: "#FAF8F5",
+        ivory: "#FFFFFF",
+        navy: "#163042",
+        powder: "#E7E5E4",
+        ink: "#57534E",
+        gold: "#B45309",
+        mist: "#F5F5F4",
+        sky: "#FEF3C7",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       boxShadow: {
-        soft: "0 12px 32px rgba(28, 28, 30, 0.08)",
-        ios: "0 8px 24px rgba(28, 28, 30, 0.10), 0 1px 3px rgba(28, 28, 30, 0.05)",
+        soft: "0 1px 2px rgba(28, 25, 23, 0.08)",
+        ios: "0 4px 14px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.04)",
+      },
+      animation: {
+        fadeIn: "fadeIn 400ms ease-out both",
+      },
+      keyframes: {
+        fadeIn: {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
       },
     },
   },

@@ -327,7 +327,7 @@ export default function Checkout() {
               type="checkbox"
               checked={save}
               onChange={(event) => setSave(event.target.checked)}
-              className="h-4 w-4 accent-[#183B52]"
+              className="h-4 w-4 accent-navy"
             />
             Simpan sebagai penumpang untuk pemesanan berikutnya
           </label>

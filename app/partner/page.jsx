@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -14,7 +14,6 @@ import {
   Store,
   UserRound,
 } from "lucide-react";
-import { getRole, isLoggedIn } from "@/lib/data";
 import MotionGrid from "@/components/MotionGrid";
 
 const MODULES = [
@@ -25,7 +24,6 @@ const MODULES = [
 ];
 
 function PartnerDashboardContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [ready, setReady] = useState(false);
   const [profile, setProfile] = useState({ businessName: "", businessType: "", businessPhone: "" });
@@ -34,15 +32,10 @@ function PartnerDashboardContent() {
 
   useEffect(() => {
     const application = JSON.parse(localStorage.getItem("desa:partnerApplication") || "null");
-    const approved = getRole() === "mitra" && application?.status === "disetujui";
-    if (!isLoggedIn() || !approved) {
-      router.replace("/");
-      return;
-    }
     setReady(true);
     setProfile(JSON.parse(localStorage.getItem("desa:profile") || "{}"));
     setApplication(application);
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     setModule(searchParams.get("tab") || "overview");

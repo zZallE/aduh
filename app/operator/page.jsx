@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowLeft, BadgeCheck, ClipboardCheck, MapPin, ShieldAlert } from "lucide-react";
-import { getRole, isLoggedIn, login, maskIdentity } from "@/lib/data";
+import { login, maskIdentity } from "@/lib/data";
 import MotionGrid from "@/components/MotionGrid";
 
 const CATEGORY_LABELS = {
@@ -18,7 +17,6 @@ function readApplication() {
 }
 
 export default function OperatorPage() {
-  const router = useRouter();
   const [ready, setReady] = useState(false);
   const [application, setApplication] = useState(null);
   const [note, setNote] = useState("");
@@ -26,13 +24,9 @@ export default function OperatorPage() {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    if (!isLoggedIn() || !["operator", "admin"].includes(getRole())) {
-      router.replace("/");
-      return;
-    }
     setApplication(readApplication());
     setReady(true);
-  }, [router]);
+  }, []);
 
   const decide = (status) => {
     if (!application) return;
